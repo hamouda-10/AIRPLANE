@@ -17,19 +17,21 @@ export const SIGHT_ICONS = {
   icon3: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260730_230448_825949c9-ccdb-4857-b4a6-e349eccc9010.png',
 } as const;
 
+const ASSET_BASE = `${import.meta.env.BASE_URL}assets/aistudio/`;
+
 export const AVIATION_ASSETS = {
   // User's studio-clean transparent PNG of the Emirates aircraft flying across the sky after the bridge
-  emiratesCutout: '/assets/aistudio/photo-1720463698294-7acd5f27112c_1d1caacb.png',
+  emiratesCutout: `${ASSET_BASE}photo-1720463698294-7acd5f27112c_1d1caacb.png`,
   // Small private jets & luxury cabin interiors available for charter
-  airstairWalnut: '/assets/aistudio/image_2b8be996.png',
-  midsizeTarmac: '/assets/aistudio/image_6f3d61b4.png',
-  tarmacAstonVip: '/assets/aistudio/image_b95196a9.png',
-  gulfstreamSunset: '/assets/aistudio/image_961663ed.png',
-  falconTrijet: '/assets/aistudio/image_42f2495e.png',
-  learjetDusk: '/assets/aistudio/image_da33ce14.png',
-  cabinDining: '/assets/aistudio/image_44c3081b.png',
-  gulfstreamTwilight: '/assets/aistudio/image_ffd125a8.png',
-  cabinCockpitView: '/assets/aistudio/image_b6fb3ebe.png',
+  airstairWalnut: `${ASSET_BASE}image_2b8be996.png`,
+  midsizeTarmac: `${ASSET_BASE}image_6f3d61b4.png`,
+  tarmacAstonVip: `${ASSET_BASE}image_b95196a9.png`,
+  gulfstreamSunset: `${ASSET_BASE}image_961663ed.png`,
+  falconTrijet: `${ASSET_BASE}image_42f2495e.png`,
+  learjetDusk: `${ASSET_BASE}image_da33ce14.png`,
+  cabinDining: `${ASSET_BASE}image_44c3081b.png`,
+  gulfstreamTwilight: `${ASSET_BASE}image_ffd125a8.png`,
+  cabinCockpitView: `${ASSET_BASE}image_b6fb3ebe.png`,
 } as const;
 
 export interface HighlightCardData {
