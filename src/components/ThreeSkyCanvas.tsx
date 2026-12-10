@@ -422,12 +422,15 @@ export const ThreeSkyCanvas: React.FC<ThreeSkyCanvasProps> = ({
 
       // Distant 3D private jet banking high above the bridge once past hero
       if (!reduceMotion) {
-        const orbitT = elapsed * 0.38;
-        escortJet.position.x = THREE.MathUtils.lerp(-14, 14, (elapsed * 0.055) % 1);
-        escortJet.position.y = 4.6 + Math.sin(orbitT) * 0.65;
-        escortJet.position.z = -10 - Math.cos(orbitT) * 3;
-        (escortJet as THREE.Sprite).material.rotation = -0.05 + Math.cos(orbitT) * 0.045;
-        escortJet.visible = p > 0.22;
+        // Scroll-linked sweep: the aircraft tracks the scroll position, so it flies
+        // back across the sky when the page is scrolled back up.
+        const sweep = THREE.MathUtils.clamp((p - 0.2) / 0.5, 0, 1);
+        const bob = Math.sin(elapsed * 0.9) * 0.16;
+        escortJet.position.x = THREE.MathUtils.lerp(-15, 15, sweep);
+        escortJet.position.y = 4.3 + Math.sin(sweep * Math.PI) * 0.9 + bob;
+        escortJet.position.z = -10 - Math.cos(sweep * Math.PI) * 2.5;
+        (escortJet as THREE.Sprite).material.rotation = -0.06 + sweep * 0.09;
+        escortJet.visible = p > 0.2;
       }
 
       // Stream 3D Clouds
