@@ -303,9 +303,20 @@ export const ThreeSkyCanvas: React.FC<ThreeSkyCanvasProps> = ({
     rimLight.position.set(-14, -6, -12);
     scene.add(rimLight);
 
-    // 1. Distant 3D Private Jet escort flying gracefully high in the sky
-    const { jet: escortJet } = buildProceduralJetGroup('#fdf1e1', '#c8a464');
-    escortJet.scale.setScalar(0.55);
+    // 1. Real Emirates A380 photograph (cut-out) gliding with the scroll
+    const escortTexture = new THREE.TextureLoader().load(
+      `${import.meta.env.BASE_URL}assets/aistudio/emirates_cutout.png`
+    );
+    escortTexture.colorSpace = THREE.SRGBColorSpace;
+    escortTexture.anisotropy = 8;
+    const escortJet = new THREE.Sprite(
+      new THREE.SpriteMaterial({
+        map: escortTexture,
+        transparent: true,
+        depthWrite: false,
+      })
+    );
+    escortJet.scale.set(9.6, 2.18, 1);
     escortJet.position.set(7.5, 4.2, -6);
     scene.add(escortJet);
 
@@ -415,9 +426,7 @@ export const ThreeSkyCanvas: React.FC<ThreeSkyCanvasProps> = ({
         escortJet.position.x = THREE.MathUtils.lerp(-14, 14, (elapsed * 0.055) % 1);
         escortJet.position.y = 4.6 + Math.sin(orbitT) * 0.65;
         escortJet.position.z = -10 - Math.cos(orbitT) * 3;
-        escortJet.rotation.y = Math.PI * 0.5;
-        escortJet.rotation.z = -0.14 + Math.cos(orbitT) * 0.06;
-        escortJet.rotation.x = 0.06;
+        (escortJet as THREE.Sprite).material.rotation = -0.05 + Math.cos(orbitT) * 0.045;
         escortJet.visible = p > 0.22;
       }
 
